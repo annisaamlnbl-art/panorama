@@ -48,19 +48,10 @@ def _navbar():
 
 
 def _url_hero() -> str:
-    """Hero memakai gambar WebP jadi (static/hero_panorama.webp), bukan SVG berfilter yang berat digambar tiap scroll.
-    Disajikan sebagai berkas statis supaya tidak ikut terkirim ulang di setiap render. Cadangan: SVG di assets/."""
-    raster = ROOT / "static" / "hero_panorama.webp"
-    if not raster.exists():
-        return data_uri(HERO)
-    try:
-        if st.get_option("server.enableStaticServing"):
-            dasar = (st.get_option("server.baseUrlPath") or "").strip("/")
-            return f"{'/' + dasar if dasar else ''}/app/static/hero_panorama.webp"
-    except Exception:
-        pass
-    return data_uri("static/hero_panorama.webp")
-
+    """Gambar hero ditanam langsung (base64) supaya muncul juga di Streamlit Cloud."""
+    if (ROOT / "static" / "hero_panorama.webp").exists():
+        return data_uri("static/hero_panorama.webp")
+    return data_uri(HERO)
 
 def _hero():
     tombol = "".join(f'<a class="btn {gaya}" href="#{i}">{t}</a>' for t, i, gaya in HERO_TOMBOL)
